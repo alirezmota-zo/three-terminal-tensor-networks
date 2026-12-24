@@ -1,0 +1,422 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathbb K}
+\newcommand{\FW}{\mathcal F}
+\title{Exact capacity regions and sharp cut inflation for three-terminal tensor networks}
+\author{Ali Reza Motavalli}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{center}\textbf{Abstract}\end{center}
+We study exact asymptotic production of arbitrary tensors of a prescribed tripartite format on a fixed undirected wire network. Using the established spectral geometry and format-capacity theorem, we show that planar placement tests are sufficient whenever nonterminal vertices form an independent set, and more generally after exact relay-gadget reductions. The test has a Euclidean vector-flow dual and an algebraic decision procedure in two terminal-shape variables. On the direct triangle we obtain the entire arbitrary-capacity feasible region via a single three-disk intersection, equivalently a quadratic test on the two-simplex. For arbitrary finite supply graphs, we obtain the exact worst multiplicative inflation of terminal cut capacities needed for universal conversion of a fixed log-rank profile. Writing $a,b,c\geq0$ for the three induced pair rates and $W=(a+b+c)(a^{-1}+b^{-1}+c^{-1})$ when all are positive, the factor is
+\[
+ \frac{\sqrt W+1}{\sqrt{(\sqrt W-1)(\sqrt W+3)}}.
+\]
+It equals $1$ on the zero-rate boundary and is at most $2/\sqrt3$, with equality precisely at the positive uniform profile. The upper bound applies to all relay topologies; the matching lower bound has an explicit planar extremizer on the direct triangle. This is an operational consequence of the upstream all-field spectral comparison, not a new asymptotic tensor-rank theorem. We distinguish classical Steiner partition inequalities from tensor-rank partition inequalities, and specify the remaining adjacent-relay and arithmetic-approximation questions.
+\par\medskip
+
+\section{Model and results}
+Let $G=(V,E)$ be a finite connected undirected graph with three distinct terminal vertices $0,1,2$. Other vertices are relays. An edge of alphabet size $D$ supplies the two-party wire $\sum_{j=1}^D e_j\otimes e_j$, with bit cost $\log_2D$. We allow arbitrary local linear maps over a fixed field $\K$ acting on all incident factors of each vertex. Relay outputs are scalar. Capacities $c_e\geq0$ are in bits per unit of scale.
+
+For $r=(r_0,r_1,r_2)\in\R_+^3$ we say $c$ is \emph{universally feasible} for format $r$ if for every integer $m\geq1$ and every fixed nonzero tensor $T$ with local dimensions at most $2^{mr_i}$, the target $T^{\boxtimes N}$ can be obtained exactly using supply edge logarithms at most $Nm c_e+o(N)$ as $N\to\infty$. This definition concerns powers of each fixed tensor: we do not assert uniform one-shot conversion for an arbitrary changing family $T_N$. Effective local rank bounds replace $r_i$ by $\min(r_i,r_j+r_k)$, since the local flattening ranks obey $\operatorname{rank}_i T\leq\operatorname{rank}_j T\,\operatorname{rank}_k T$. These effective bounds satisfy the triangle inequalities. We therefore assume them unless stated otherwise.
+
+For a placement $p$ of the vertices in $\R^2$, write
+\[
+ \FW_r(p)=\min_{o\in\R^2}\sum_{i=0}^2 r_i|p_i-o|.
+\]
+Define the planar test
+\begin{equation}\label{eq:planar}
+ \sum_{uv\in E}c_{uv}|p_u-p_v|\geq\FW_r(p)
+ \qquad(p:V\to\R^2).
+\end{equation}
+We call a terminal cut feasible if
+\begin{equation}\label{eq:cut}
+ \sum_{e\in\partial U}c_e\geq r_i
+\end{equation}
+whenever the partition $(U,V\setminus U)$ separates terminal $i$ from the other two.
+
+\begin{theorem}[Exact geometric test]\label{thm:planar}
+If the relay vertices form an independent set, universal feasibility is equivalent to \eqref{eq:planar}. The same holds if repeated exact two-port or common-center gadget reductions (Section~\ref{sec:reductions}) reduce the graph to this class. These include degree-one and degree-two relays; the latter with incident capacities $u,v$ is replaced by an edge of capacity $\min(u,v)$, adding parallel capacities.
+\end{theorem}
+
+The criterion tests all planar placements, not a discretization. In Section~\ref{sec:flow} it is shown equivalent to a family of ordinary convex vector-flow problems, with only three one-dimensional angular families of extreme terminal forces, modulo planar rotations and reflections. Section~\ref{sec:diskregion} gives a finite exact test for all direct-triangle capacities, and Section~\ref{sec:shape} gives a two-dimensional algebraic decision procedure for the broader independent-relay class.
+
+\begin{theorem}[Sharp format-dependent cut inflation]\label{thm:factor}
+Let $r\ne0$ satisfy the triangle inequalities and put
+\[
+ a=\tfrac12(r_0+r_1-r_2),\quad
+ b=\tfrac12(r_1+r_2-r_0),\quad
+ c=\tfrac12(r_2+r_0-r_1).
+\]
+The smallest factor $\kappa(r)$ such that $\kappa(r)c_e$ is universally feasible on \emph{every} finite connected supply graph satisfying \eqref{eq:cut} is $1$ if any of $a,b,c$ vanish. Otherwise,
+\begin{equation}\label{eq:kappa}
+ W=(a+b+c)(1/a+1/b+1/c),\qquad
+ \kappa(r)=\frac{\sqrt W+1}{\sqrt{(\sqrt W-1)(\sqrt W+3)}}.
+\end{equation}
+The lower bound is witnessed by the direct triangle of capacities $a,b,c$ and an explicit extremal planar triangle (and a suitable fixed tensor of some scale). In particular $1<\kappa(r)\leq2/\sqrt3$ in the positive case, with equality at the upper endpoint iff $a=b=c$.
+\end{theorem}
+
+The result is an exact worst factor, not an exact per-graph cut test. For example, unequal rates $a,b,c=(1,2,3)$ give $W=11$, hence a factor smaller than $2/\sqrt3$. As one rate tends to zero with the others fixed positive, the factor tends to one. The proof uses the known weighted Euclidean one-center problem, an elementary three-disk calculation, and all-field spectral comparison; it neither invokes nor reproves the asymptotic rank theorem.
+
+\paragraph{Relation to existing work.}
+The metric geometry of normalized spectral points, their CAT(0) extensions, Euclidean realization, and format capacity are established in \cite{atg,zhou,sharpRank}. Tomar \cite[Sections 2.2 and 4]{tomar} makes explicit the weighted median tangent-sector and terminal-coincidence arguments used below. The additional ingredient here is a finite Helly extension to an arbitrary independent set of relays and its use in a fixed-topology operational criterion. The multiflow and vector-flow separation arguments are standard convex duality. Weighted multiplicative one-center problems are classical \cite{megiddo}; the uniform $2/\sqrt3$ disk expansion appears explicitly in \cite[p.~8]{matching}. Liu \cite[Theorem 3.1, proof, Eq.~(6)]{liu} already gives the sufficient direct-triangle capacities as distances to a reference force triangle, and his Corollary 3.3 treats the equal-format case. We add matching necessity, the full feasible region and its Pareto surface, and the finite disk decision criterion. Liu’s Lemma 3.2 gives weighted Fermat reciprocity, used below for the optimal Euclidean capacity cost. Our closed expression and operational sharp factor concern the specific three-terminal tensor format and externally tangent disks. The weighted Fermat value used in our shape decision is classical \cite{abi,uteshev}. We do not assert priority for classical weighted-center geometry. Related Steiner relaxations \cite{steiner,hypergraphic} have different variables or right-hand sides. Our arguments do not identify the planar test with general spectral tests for every graph containing an irreducible adjacent-relay core.
+
+\section{Spectral formulation}
+\label{sec:spectral}
+We use ordinary normalized asymptotic spectral points and their complete geodesic CAT(0) spectral extensions, in the sense of \cite{atg,zhou,sharpRank}. If $H$ is the scaled logarithmic functional, the price of one binary wire gives the placement pseudometric $d_X$. Adjoining sites and completing the associated compatible spectral space preserve the values of tensors on the original sites. We need two external statements, stated here to delimit our use of that theory.
+
+First, for a fixed compatible spectral extension $X$ and terminal positions $x_i$, the format capacity formula gives
+\begin{equation}\label{eq:format}
+ \sup_{m,T}\frac{H(T)}m
+ =\inf_{o\in X}\sum_i r_i d_X(o,x_i)
+ =:\FW_r(X;x).
+\end{equation}
+Here $m,T$ range over the format in Section~1. The upper bound follows directly by preparing $T$ at $o$ and transporting its legs. The matching supremum is the upstream weighted format theorem, recalled in \cite[pp.~5,9]{sharpRank}, citing the Euclidean geometry theorem and \cite[Theorem 3.23]{zhou}. Real log bounds follow by approximation by rational bounds and continuity of the median value; the minimizer can be restricted to the closed convex hull of the three terminals. Euclidean placements are available as compatible spectra over every field. We do not assume every abstract CAT(0) configuration is spectrally realizable.
+
+Second, strict comparison by all normalized spectral points implies exact asymptotic restriction after a fixed direct-copy multiplier. This is the usual asymptotic spectral comparison in the upstream theory \cite{atg}. In our weak inequalities one adds $\eta>0$ per unit scale on each edge, rounds capacities upward in a sufficiently large fixed block, and invokes strict comparison. Strictness holds as a sign condition: a spanning tree supplies the binary diagonal on all vertices by local equality constraints, so the sum of its wire prices is at least the price of that diagonal, positive under normalization on the full vertex set. If a spectral system is normalized instead on its three-terminal diagonal, the full diagonal restricts to that terminal diagonal by applying coefficient-one covectors on the unused vertices, giving the same positive bound. Normalized comparisons and compatible Euclidean placements may differ by a common positive scale; the metric inequalities here are homogeneous in this scale. Distributing the fixed multiplier along a spanning tree gives an amortized cost that is negligible under repetition of the block. Diagonalizing the block sizes and $\eta\downarrow0$ proves the definition of universal feasibility. No uniform quantitative remainder for variable targets is supplied by this argument.
+
+\begin{proposition}\label{prop:spectral}
+Universal feasibility is equivalent to
+\begin{equation}\label{eq:spectral}
+ \sum_{uv\in E}c_{uv}d_X(x_u,x_v)\geq \FW_r(X;x)
+\end{equation}
+for every compatible spectral configuration and extension.
+\end{proposition}
+\begin{proof}
+An exact restriction on powers of each fixed $T$ implies its price inequality by monotonicity, multiplicativity and the capacity limits. Take the supremum in \eqref{eq:format}. Conversely the upper bound in \eqref{eq:format} gives comparison for every fixed $T$ of scale $m$, and the preceding strictness and amortization argument applies. Since the original finite spectral point can be extended while preserving its values, comparison on these extensions suffices.
+\end{proof}
+
+\section{Median-preserving planar domination}
+\label{sec:median}
+We prove the geometric statement separately from its spectral use. Given a complete geodesic CAT(0) space $X$, arbitrary locations of a finite network, and positive weights, choose a weighted geometric median $o$ of the three terminals. Existence follows from convexity and weak compactness in the closed convex hull (equivalently the median existence lemma used in \cite{sharpRank,tomar}).
+
+\begin{lemma}\label{lem:projection}
+If there is no relay-relay edge, there is a planar configuration $p$ contracting every supply edge and satisfying $\FW_r(p)=\FW_r(X;x)$.
+\end{lemma}
+\begin{proof}
+If all weights vanish, use a constant placement. If a weight is at least the sum of the others, that terminal is a median by the triangle inequality. The scalar map $x\mapsto d_X(o,x)$ is 1-Lipschitz and preserves this median value, since the dominant terminal maps to zero. This covers zero weights and degenerate triangle weights. We may therefore assume positive strict triangle weights.
+
+Write $\rho_i=d_X(o,x_i)$. The logarithm map into the completed tangent cone at $o$ is nonexpansive and preserves these radii. The completed direction space is CAT(1), and directions separated by less than $\pi$ are joined by a geodesic, so their cone is an isometrically Euclidean sector \cite[II.1.4, II.3.14, II.3.19]{BH}. For positive radii let $u_i$ be their unit tangent directions. We use the standard CAT(1) direction-space and Euclidean sector comparison in \cite{tomar}: for a direction $v$ the derivative of distance to $x_i$ is $-\cos\angle(u_i,v)$. The inequalities for germs extend by density and continuity to completed directions.
+
+\emph{Noncoincident median.} Suppose all $\rho_i>0$. First variation gives
+\begin{equation}\label{eq:stationary}
+ \sum_i r_i\cos\angle(u_i,v)\leq0
+ \qquad\text{for every unit tangent direction }v.
+\end{equation}
+Choose planar unit vectors $w_i$ with $\sum_i r_iw_i=0$. Let $\beta_{ij}$ be their angles. Actual tangent angles $\theta_{ij}=\angle(u_i,u_j)$ are at least $\beta_{ij}$. Indeed, when $\theta_{ij}<\pi$, the sector between the two directions is an isometric Euclidean sector. Test \eqref{eq:stationary} in the unit resultant direction of its two boundary vectors of lengths $r_i,r_j$. Their contribution is
+\[
+ (r_i^2+r_j^2+2r_ir_j\cos\theta_{ij})^{1/2}.
+\]
+The third contribution is at least $-r_k$, so this norm is at most $r_k$. The balancing planar vectors attain equality with angle $\beta_{ij}$, proving the comparison. Angle $\pi$ is immediate. Map terminal $i$ to $p_i=\rho_i w_i$. The cosine law shows contraction of terminal distances; balance shows that zero is a Euclidean weighted median, with value $\sum r_i\rho_i$.
+
+Consider any relay $x$. If $R=d_X(o,x)=0$, map it to zero. Otherwise let $v$ be its tangent direction and $s_i=\cos\angle(u_i,v)$. In the plane define the halfplanes
+\[
+ H_i=\{z:w_i\cdot z\geq s_i\},\qquad B=\{z:|z|\leq1\}.
+\]
+The three halfplanes intersect: solve the equations for the first two, then their unique positive dependence and \eqref{eq:stationary} imply the third inequality. For any pair $i,j$ the angles $\angle(u_i,v),\angle(u_j,v)$ sum to at least $\theta_{ij}\geq\beta_{ij}$ by the angular triangle inequality. Thus the two corresponding arcs about $w_i,w_j$ on the unit circle intersect, and $B\cap H_i\cap H_j\ne\varnothing$. All four triples of these four convex sets have nonempty intersection. Planar Helly gives $z\in B\cap\bigcap_i H_i$. Set $p_x=Rz$. Then
+\[
+ |p_x-p_i|^2\leq R^2+\rho_i^2-2R\rho_i s_i
+ =d_{T_oX}(\log_o x,\log_o x_i)^2
+ \leq d_X(x,x_i)^2 .
+\]
+We can make this choice separately at every relay, precisely because no supply edge joins relays.
+
+\emph{Coincident median.} Combine the weights of terminals at $o$ into $r_*$. If zero or one nonzero-radius terminal remains, first variation requires the remaining weight, if any, to be at most $r_*$; use the radial map above. Otherwise let the two remaining weights be $r_a,r_b$. First variation now bounds their weighted cosine sum by $r_*$. Testing along the larger direction gives $|r_a-r_b|\leq r_*$; the strict triangle assumption gives $r_*<r_a+r_b$. Choose planar unit directions of angle $\beta\in[0,\pi]$ whose weighted resultant has norm $r_*$. The same sector test gives actual angle at least $\beta$. Map the coincident terminal to zero and the two others to their planar rays, preserving radii. The origin is a median because the two forces have resultant in the subgradient ball of radius $r_*$. For each relay, two halfplanes intersect the unit disk by the same arc argument, and contraction to the origin follows from $|z|\leq1$. This includes the endpoints $\beta=0,\pi$. All possibilities are covered.
+\end{proof}
+
+The median-sector comparison up to the terminal placement is standard; the four-set Helly step extends it to the entire independent relay set. Lemma~\ref{lem:projection} and Proposition~\ref{prop:spectral} prove the independent-relay case of Theorem~\ref{thm:planar}.
+
+\section{Exact relay-gadget reductions}\label{sec:reductions}
+A gadget has an internal vertex set consisting only of relays and a boundary of vertices retained in the surrounding graph. Its edges are exactly the edges incident to at least one internal vertex, and there are no internal incidences to other vertices. Keep every boundary vertex, including its terminal status and all outside edges. In particular boundary--boundary edges remain outside the gadget; add any replacement edge capacity in parallel. Reductions below preserve the infimum of the gadget contribution over internal placements with arbitrary fixed boundary positions, so preserve both the planar and every compatible spectral placement test.
+
+\begin{proposition}[Two-port reduction]\label{prop:twoport}
+A gadget with at most one boundary vertex can be deleted. A gadget with two boundary vertices $a,b$ can be replaced by an edge of capacity $\lambda$, the minimum $a$--$b$ cut capacity within the gadget. The exact minimum contribution is $\lambda d(x_a,x_b)$ in any metric or pseudometric, including zero capacities and disconnected gadget components.
+\end{proposition}
+\begin{proof}
+With at most one boundary, collapse the internal vertices to its position or any point. With two boundaries, maxflow--mincut gives a fractional path packing of total weight $\lambda$ and capacity-respecting edge loads. Weighted path triangle inequalities give the lower bound $\lambda d(x_a,x_b)$. A minimum cut exists in the finite gadget: assign every internal vertex to the position of the boundary endpoint on its cut side. Exactly the crossing edges are charged, giving equality. This covers $\lambda=0$ and coincident boundary positions. Parallel capacities are added; retain zero edges when useful for connectedness of the underlying supply. Degree-two reduction follows with $\lambda=\min(u,v)$, and degree-one reduction is a one-port case.
+\end{proof}
+
+\begin{proposition}[Common-center reduction]\label{prop:center}
+Let the internal vertices be $I$, boundary vertices $B$, attachment capacities $s_{vi}$ from $v\in I$ to $i\in B$, and $C_i=\sum_v s_{vi}$. Orient the internal edges. Suppose there are $p_v\geq0$, $\sum p_v=1$, and signed internal flows $f_e^i$ for each boundary label $i$ with
+\[
+ (\operatorname{div}f^i)_v=s_{vi}-p_v C_i,
+ \qquad \sum_i |f_e^i|\leq c_e.
+\]
+Then the gadget can be replaced by one relay with attachment capacities $C_i$. These hypotheses form a finite linear feasibility test by splitting signed flows.
+\end{proposition}
+\begin{proof}
+For fixed boundary and internal locations, use the 1-Lipschitz potential $\phi_i(v)=d(x_v,x_i)$. Summation by parts gives
+\[
+ \sum_v(s_{vi}-p_vC_i)\phi_i(v)
+ =\sum_e f_e^i(\phi_i(\operatorname{tail}e)-\phi_i(\operatorname{head}e))
+ \geq-\sum_e |f_e^i|d_e .
+\]
+Sum over $i$ and use the capacity constraint. The original contribution is at least $\sum_v p_v\sum_i C_i d(x_v,x_i)\geq\inf_o\sum_i C_i d(o,x_i)$. Conversely collapse all internal locations to $o$ and take the infimum. This is exactly the contribution of the one-relay replacement in every metric.
+\end{proof}
+For instance, proportional attachment profiles $s_{vi}=p_v C_i$ allow zero internal flows. Another sufficient case is a chosen hub $u$ capable of receiving all loads $\sum_i s_{vi}$ from $v\ne u$ via a fractional single-commodity flow inside the gadget (equivalently the associated internal cut constraints). Split each origin's path loads among the boundary commodities; choose $p_u=1$. The criterion applies to arbitrarily many boundary vertices and to dense internal components when these hypotheses hold. It makes no assertion that all higher-port gadgets are reducible.
+
+Each reduction preserves the finite metric placement inequalities by the exact infimum argument. In the spectral setting, old boundary sites and their compatible extensions are unchanged, and new internal sites can be placed in the same extension. For the common-center converse, assign all old internal vertices the replacement relay location in that extension (coincident locations are allowed). The two-port converse uses only boundary sites. No density of the original site set is required. Proposition~\ref{prop:spectral} therefore preserves universal asymptotic feasibility. This is not a claim of finite one-shot gadget replacement by local maps. Iterating proves the broader scope of Theorem~\ref{thm:planar}, including arbitrary two-terminal network substitutions on edges and reducible capacitated adjacent-relay cores.
+
+\section{Vector-flow dual}
+\label{sec:flow}
+Orient the graph arbitrarily. The balanced terminal-force body is
+\[
+ \mathcal B_r=\{(g_0,g_1,g_2)\in(\R^2)^3:
+       \sum_i g_i=0,\ |g_i|\leq r_i\}.
+\]
+Norm duality gives $\FW_r(p)=\max_{g\in\mathcal B_r}\sum g_i\cdot p_i$; equality follows by choosing supporting vectors for the distances at a median, using their zero-sum condition. Let $\operatorname{div}f$ denote outgoing minus incoming planar vector flows.
+
+\begin{proposition}\label{prop:flow}
+The planar criterion \eqref{eq:planar} holds iff every $g\in\mathcal B_r$ admits a vector flow with $|f_e|\leq c_e$, divergence $g_i$ at the terminals, and zero divergence at relays.
+\end{proposition}
+\begin{proof}
+The support function of the compact convex image of the edge disks under divergence is
+\[
+ \sup_{|f_e|\leq c_e}\sum_v p_v\cdot(\operatorname{div}f)_v
+ =\sum_{uv\in E}c_{uv}|p_u-p_v|,
+\]
+by summation by parts and independent maximization on each disk. The support function of the balanced force body padded by zero relay forces is $\FW_r(p)$. Convex separation proves the equivalence.
+\end{proof}
+These are second-order cone constraints for each fixed force tuple. Every extreme force has at least two saturated norms: otherwise perturb two strictly interior forces oppositely. Up to planar rotation and reflection, each choice of two saturated norms gives a one-dimensional angular family, with the remaining norm constraint restricting the angle. Zero-radius degeneracies reduce to a single vector direction. This is an exact family, not a finite angular numerical sample. Necessity of this flow criterion holds for arbitrary supply topology; its sufficiency for physical tensor powers is established here only under Theorem~\ref{thm:planar}.
+
+\section{The entire direct-triangle capacity region}\label{sec:diskregion}
+The following criterion replaces an infinite family of force tests by one reference triangle.
+
+\begin{theorem}[Arbitrary triangle capacities]\label{thm:region}
+Let $r$ satisfy the local-format triangle inequalities, and let $b_0,b_1,b_2\geq0$ be arbitrary capacities on the oriented edges $01,12,20$. Choose reference centers $C_i$ in the plane with
+\[
+ |C_0-C_1|=r_1,\quad |C_0-C_2|=r_0,\quad |C_1-C_2|=r_2.
+\]
+These may be collinear or coincident. Universal asymptotic feasibility is equivalent to
+\begin{equation}\label{eq:disks}
+ \bigcap_{i=0}^2\{z:|z-C_i|\leq b_i\}\ne\varnothing.
+\end{equation}
+Equivalently, its complete capacity region is the following convex region in the squared capacities:
+\begin{equation}\label{eq:variance}
+ \sum_i\lambda_i b_i^2\geq
+ \sum_{i<j}\lambda_i\lambda_j|C_i-C_j|^2\qquad
+ (\lambda_i\geq0,\ \sum_i\lambda_i=1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Translate $C_0=0$. The reference forces $g_0=C_2,g_1=-C_1,g_2=C_1-C_2$ are balanced with exactly the prescribed norms. Flow divergence on the triangle gives the parametrization $f_{01}=z,f_{12}=z+g_1,f_{20}=z-g_0$. For the reference forces, their capacity constraints are precisely \eqref{eq:disks}, proving necessity. For any other admissible balanced forces the corresponding centers $0,-g_1,g_0$ have each of their pair distances bounded by the reference distances. Their correspondence is well defined even at coincident reference centers, and nonexpansive. The ordinary Euclidean Kirszbraun theorem extends it to a common point of the reference disks. Thus every admissible force can be carried by the same capacities; Propositions~\ref{prop:flow}, \ref{prop:spectral} and Theorem~\ref{thm:planar} prove sufficiency.
+
+For the second equivalence use the variance identity
+\[
+ \sum_i\lambda_i|z-C_i|^2=
+ \left|z-\sum_i\lambda_i C_i\right|^2+
+ \sum_{i<j}\lambda_i\lambda_j|C_i-C_j|^2.
+\]
+A common point implies \eqref{eq:variance}. Conversely minimize the coercive convex function $M(z)=\max_i(|z-C_i|^2-b_i^2)$. At a minimizer the subgradient condition gives a probability vector supported on the active residuals with $z=\sum_i\lambda_i C_i$. The variance identity yields
+\[
+ M(z)=\sum_{i<j}\lambda_i\lambda_j|C_i-C_j|^2-\sum_i\lambda_i b_i^2\leq0.
+\]
+Thus the minimizer belongs to all disks. This includes zero capacities, coincident centers and collinear centers.
+\end{proof}
+
+The right-minus-left side of \eqref{eq:variance} is the concave quadratic $\sum_i\lambda_i(|C_i|^2-b_i^2)-|\sum_i\lambda_i C_i|^2$ on the simplex. It can be tested exactly at boundary maxima and feasible interior stationary points. If the stationary system is singular, its values are constant on its affine solution set. There is also a direct finite geometric test: first require all pairwise overlaps, $b_i+b_j\geq |C_i-C_j|$. In the collinear case project onto the line of centers, so pairwise interval overlaps already suffice. Otherwise solve for the unique radical center $z_*$:
+\[
+ 2(C_i-C_0)\cdot z_* = |C_i|^2-|C_0|^2+b_0^2-b_i^2
+ \quad(i=1,2).
+\]
+If $z_*$ lies in the closed center triangle, require its common squared residual $|z_*-C_0|^2-b_0^2\leq0$. This condition is exact: if inside, its barycentric weights satisfy the subgradient condition because all residuals equal. If outside, a minimizer of $M$ cannot have all three active residuals, because it would be $z_*$ in the center triangle. It minimizes the maximum of its one or two active residuals (same subgradient condition), which is nonpositive by pairwise overlap. Thus pairwise overlaps alone suffice in that case. The test does not require a numerical angular grid. Theorem~\ref{thm:factor} below identifies the boundary along the cut-tight ray in this region.
+
+\begin{corollary}[Pareto capacities and Euclidean cost]\label{cor:pareto}
+The Pareto-minimal direct-triangle capacities in Theorem~\ref{thm:region} are exactly
+\[
+ b_i=|z-C_i|,\qquad z\in K:=\operatorname{conv}\{C_0,C_1,C_2\}.
+\]
+For nonnegative edge prices $\ell_i$, the minimum universal capacity cost is
+$\min_{z\in K}\sum_i\ell_i|z-C_i|$. If $\ell_i=|x_i-x_{i+1}|$
+(cyclic indices) for Euclidean terminal positions $x_i$, this minimum equals $\FW_r(x)$.
+\end{corollary}
+\begin{proof}
+Project a disk witness onto $K$, which does not increase its distances to the centers. Conversely, for $z=\sum_i\lambda_i C_i\in K$, if $|y-C_i|\leq|z-C_i|$ for every $i$, the variance identity yields $|y-z|^2\leq0$. Thus every displayed distance vector is Pareto-minimal and the list is exhaustive, even for a degenerate hull. Compactness gives the weighted minimum, also when prices vanish.
+
+For the final identity, the planar test gives the lower bound. Its reverse is weighted Fermat reciprocity \cite[Lemma 3.2]{liu}: by the balanced force support formula the weighted median on the centers equals
+$\max_{\sum h_i=0,\,|h_i|\leq\ell_i}\sum_i h_i\cdot C_i$.
+Choose planar $p$ with $p_{i+1}-p_i=h_i$; the reference forces
+$g_i=C_{i-1}-C_i$ have norms $r_i$ and balance. Summation by parts gives
+$\sum h_i\cdot C_i=\sum g_i\cdot p_i\leq\FW_r(p)$.
+The correspondence $x_i\mapsto p_i$ contracts all pair distances and is well-defined for coincident terminals. Euclidean Kirszbraun extends it to a median of $x$, proving $\FW_r(p)\leq\FW_r(x)$.
+\end{proof}
+Thus optimal free Euclidean wire cost for the universal format is achievable without relays, as well as by a weighted-median star. The compatible Euclidean format supremum gives the matching lower bound even with arbitrary additional Euclidean relays. This is a universal-format, exact asymptotic statement; it is not an individual tensor's optimum, finite one-shot synthesis, or arbitrary fixed-graph equality.
+
+\section{Exact shape decision for independent relays}\label{sec:shape}
+For independent relays, let $w_i^v$ denote capacities from relay $v$ to terminal $i$, and $c_{ij}$ the direct capacities. Fix terminal distances $d_{ij}$. Each relay minimizes its own weighted distance sum, so the exact planar criterion is
+\begin{equation}\label{eq:shape}
+ \sum_{i<j} c_{ij}d_{ij}+\sum_v \FW_{w^v}(d)\geq\FW_r(d)
+\end{equation}
+over all triangle side triples. By homogeneity it suffices to take $\sum d_{ij}=1$, a compact two-dimensional shape domain.
+
+For completeness we give an explicit classical weighted Fermat formula, allowing a purely algebraic decision. Merge coincident sites and their weights. For at most two positive weights, the value follows by the triangle inequality (two weights give their smaller value times distance). If the terminal positions are collinear, a weighted median lies at some terminal, so take the minimum of the vertex values. If a weight is at least the sum of others the dominant vertex is a median. Otherwise weights and sites form strict triangles. Vertex $i$ is a median iff
+\[
+ w_j^2+w_k^2+
+  w_jw_k\frac{d_{ij}^2+d_{ik}^2-d_{jk}^2}{d_{ij}d_{ik}}
+ \leq w_i^2 .
+\]
+Its value is then $w_jd_{ij}+w_kd_{ik}$. When no vertex condition holds, all median forces have saturated norms; the exact squared value is
+\begin{align}\label{eq:fermat}
+ \FW_w(d)^2={}&\frac12\big[(w_0^2+w_1^2-w_2^2)d_{01}^2+
+ (w_0^2+w_2^2-w_1^2)d_{02}^2 \notag\\
+ &\hspace{1cm}+(w_1^2+w_2^2-w_0^2)d_{12}^2\big]
+ +8\operatorname{Area}(w)\operatorname{Area}(d).
+\end{align}
+Here both areas are Heron areas of the corresponding side-length triangles. The weighted Fermat problem and exact values are classical \cite{abi,uteshev}; an independent short proof of \eqref{eq:fermat} uses the force support formula. Translate $p_0=0$, write $x=p_1,y=p_2,u=g_1,v=g_2$, and choose a reference saturated balanced force triple. All others are its rotations or reflections because their Gram matrices agree. Maximize the score over rotations; its squared maximum is
+\[
+ |u|^2|x|^2+|v|^2|y|^2+
+ 2\big[(u\cdot v)(x\cdot y)+\det(u,v)\det(x,y)\big].
+\]
+This follows by writing the rotation score as $A\cos\theta+B\sin\theta$ and expanding $A^2+B^2$. Reflection chooses the nonnegative determinant product. Substitute $2u\cdot v=w_0^2-w_1^2-w_2^2$ and $2x\cdot y=d_{01}^2+d_{02}^2-d_{12}^2$, and the absolute determinants equal twice the respective areas. This gives \eqref{eq:fermat}; saturation at a nonvertex median follows by differentiability. The formula is used only in this nonvertex branch.
+
+Consequently for algebraic input capacities and weights, the universally quantified inequality \eqref{eq:shape} is an exact semialgebraic decision problem over two shape variables: clear only positive denominators and encode the nonnegative square roots by polynomial equalities and signs. Real closed field quantifier elimination decides it. No practical running-time bound is asserted. The same decision applies after the exact relay reductions whenever the reduced input is algebraic. This complements the force dual (which tests angular families) and the direct-triangle finite disk criterion.
+
+\section{The exact inflation factor}
+\label{sec:inflation}
+Let $a_{01}=a,a_{12}=b,a_{20}=c$ be as in Theorem~\ref{thm:factor}. The direct triangle meets every cut exactly. For an arbitrary graph meeting the cuts, there is a fractional multiflow of pair demands $a_{ij}$. To see this, the finite path-flow LP dual requires
+\[
+ \sum_e c_e\ell_e\geq\sum_{i<j}a_{ij}d_\ell(i,j)
+ \qquad(\ell_e\geq0).
+\]
+The three terminal shortest-path distances have a tripod realization, including zero stems. The isometric map from terminal points to the tripod extends nonexpansively over the entire shortest-path (pseudo)metric: successively intersect the closed tree balls, which overlap pairwise by the triangle inequality and have the finite Helly property. Integrate cuts along the tree edges. Every such cut separates one terminal from the other two, or has zero terminal demand, so \eqref{eq:cut} gives the dual inequality. This is the three-terminal case of the standard metric multiflow dual \cite{karzanov}. Thus the graph can supply triangle pair wires at rates $a_{ij}$ by routing, and fractional coefficients may be rounded with sublinear capacity overhead.
+
+\begin{corollary}[Complete singleton-cut profile test]\label{cor:cutprofile}
+For any nonnegative triangle-feasible singleton requirements $m_i$, put $b_{ij}=(m_i+m_j-m_k)/2$. Every connected supply graph whose singleton cuts are at least $m_i$ is universally feasible for format $r$ if and only if the direct triangle of capacities $b_{ij}$ satisfies Theorem~\ref{thm:region} for $r$.
+\end{corollary}
+\begin{proof}
+The tripod multiflow proof above, with $m$ in place of $r$, supplies the pair rates $b_{ij}$ on every such graph. The metric triangle inequality then transfers all spectral price tests for the direct triangle to the graph. The reverse implication follows by choosing the direct triangle itself, whose singleton cut capacities equal $m_i$. Zero capacities are allowed on the connected underlying graph.
+\end{proof}
+
+\begin{lemma}[Three tangent disks]\label{lem:disks}
+For $A=(A_0,A_1,A_2)>0$, the least universal dilation of three pairwise-intersecting planar disks of radii $A_i$ to guarantee a common point is $\kappa$ in \eqref{eq:kappa} with $W=(\sum A_i)(\sum1/A_i)$. It is attained for the externally tangent reference disks, whose centers $C_i$ have distances $A_i+A_j$. If some radius is zero, a common point already exists.
+\end{lemma}
+\begin{proof}
+A zero-radius center belongs to all disks. Otherwise the triangle of sides $A_i+A_j$ is nondegenerate. Any other centers satisfying the pairwise overlap inequalities are a nonexpansive image of its vertices. Euclidean Kirszbraun extends this map to a minimizer of $\max_i |z-C_i|/A_i$, proving that the reference triangle maximizes the needed dilation.
+
+At its minimizer the dilation exceeds one: unscaled pairwise tangent disks can share a point only at the unique tangency of each pair, which cannot be one common point for distinct noncollinear centers. All three constraints are active. If only two were active, the subgradient condition forces opposite radial directions, yielding dilation one; one active constraint cannot be stationary. Write $s=\kappa^2=1+x$, and set $h_i=(C_i-z)/A_i$. Their Gram matrix $G$ has diagonal $1+x$ and off-diagonal
+\[
+ G_{ij}=-1+\frac x2(A_i/A_j+A_j/A_i).
+\]
+Since $G$ is a planar Gram matrix its determinant vanishes. Expanding the $3\times3$ determinant, or applying the rank-two determinant lemma to
+\[
+ G=2I-\mathbf1\mathbf1^t+\frac x2(A(A^{-1})^t+A^{-1}A^t),
+\]
+where $A^{-1}$ is componentwise, gives
+\begin{equation}\label{eq:det}
+ \det G=-4\left[\left(1-\frac{x(W-3)}4\right)^2-\frac{x^2W}4\right].
+\end{equation}
+Cauchy--Schwarz gives $W\geq9$. The smallest positive root is
+\[
+ x_*=\frac4{W+2\sqrt W-3}.
+\]
+It is feasible, not merely a formal root. Put $t=\sqrt W\geq3$. For every pair, $R_{ij}=A_i/A_j+A_j/A_i\in[2,W-7]$ because the other two ratios are at least two. At $x=x_*$,
+\[
+ -(1+x)<-1+xR_{ij}/2<1+x,
+\]
+since $R_{ij}-2<W+2\sqrt W-3$. Thus every two-by-two principal minor is positive. Together with the positive diagonal and zero determinant, the Schur complement gives positive semidefiniteness of rank two. Realize $G$ by planar vectors $h_i$, so the centers $A_i h_i$ have mutual distances exactly $A_i+A_j$ and lie at distance $A_i\sqrt{1+x_*}$ from zero. They realize the reference triangle up to isometry, proving feasibility. Since no smaller positive root exists, this is the minimum. Taking the square root gives \eqref{eq:kappa}. The inequality and equality cases follow from $W\geq9$, with equality iff the three radii are equal.
+\end{proof}
+
+This formula has an elementary geometric expression: let $R_\circ$ and $r_\circ$ denote the circumradius and inradius of the tangent-center triangle. Heron's formula with semiperimeter $S=\sum A_i$ gives area squared $S\prod A_i$, hence
+\[
+ W=1+4R_\circ/r_\circ.
+\]
+The endpoint $W=9$ is Euler's classical circumradius--inradius equality. It is not a new geometric inequality. Equivalently, a radical-axis computation gives a quadratic for $\kappa^2$: with $C_0=0$ put $z=p+sq$, where $2C_i\cdot p=|C_i|^2$ and $2C_i\cdot q=A_0^2-A_i^2$ for $i=1,2$. Then $|q|^2s^2+(2p\cdot q-A_0^2)s+|p|^2=0$. This is the ordinary weighted-center algebra.
+
+\begin{proof}[Proof of Theorem~\ref{thm:factor}]
+Orient the triangle $0\to1\to2\to0$. For balanced forces $g_i$, a vector flow is parametrized by
+\[
+ f_{01}=z,\quad f_{12}=z+g_1,\quad f_{20}=z-g_0.
+\]
+The simultaneous bounds after capacity inflation $k$ are three disks centered at $0,-g_1,g_0$ with radii $ka,kb,kc$. Their unscaled center distances are at most $a+b,a+c,b+c$, respectively. Lemma~\ref{lem:disks} guarantees feasibility at $k=\kappa(r)$. Thus Proposition~\ref{prop:flow} and Theorem~\ref{thm:planar}, applied to the direct triangle, give universal tensor-format conversion there. Equivalently the planar inequality bounds the weighted median on every CAT(0) triangle by $\kappa(r)\sum a_{ij}d(i,j)$. Routing the pair capacities through the general graph and applying the metric triangle inequality then gives \eqref{eq:spectral} after inflation on every supply edge, regardless of relay-relay edges.
+
+For sharpness when all three pair rates are positive, we give explicit extremal planar potentials in the next proposition. They attain $\FW_r(p)=\kappa(r)\sum_{ij}a_{ij}|p_i-p_j|$. At every $k<\kappa(r)$ this is a strict price separation at a positive-diameter Euclidean placement. Its compatible spectral functional and the supremum formula \eqref{eq:format} furnish a fixed tensor of some scale whose price strictly exceeds the inflated resource budget. Normalizing this functional by its positive scale multiplies both sides by the same factor, so monotonicity obstructs exact asymptotic powers. When a pair rate is zero, the factor one is sharp by a positive singleton cut and pair-wire tensors approaching the format from below.
+\end{proof}
+
+\begin{proposition}[Explicit extremal placement]\label{prop:extreme}
+For positive pair rates $A_0=a,A_1=b,A_2=c$, set $P=\sum A_i$, $Q=\sum 1/A_i$, $t=\sqrt{PQ}$. An extremal terminal triangle attaining the ratio $\kappa(r)$ has cyclic side lengths proportional to
+\begin{equation}\label{eq:L}
+ L_i=(P-A_i)(P+t A_i).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the reference disk centers and all-active minimizer $z$ from Lemma~\ref{lem:disks}. Set $f_i=z-C_i$, $h_i=f_i/A_i$, and $u_i=h_i/\kappa$. Thus $|u_i|=1$ and the Gram matrix of the $h_i$ is $G$ from \eqref{eq:det}, of rank two. Its positive nullvector is explicitly $L$ from \eqref{eq:L}. Indeed, put $J=abc$, $D=PQ+2t-3$, and $x=4/D$. Expansion gives
+\[
+ S:=\sum_i L_i=2P^2+2tJQ,\qquad
+ U:=\sum_i L_i/A_i=PD,\qquad
+ V:=\sum_i A_iL_i=JtD .
+\]
+For the last equality use $P^2-\sum A_i^2=2JQ$, $P\sum A_i^2-\sum A_i^3=J(PQ-3)$, and $t^2=PQ$. Consequently
+\[
+ (GL)_i=2L_i-S+\frac{x}{2}(A_i U+V/A_i)
+       =2t[A_i(P-A_i)-J(Q-1/A_i)]=0.
+\]
+The final equality holds since $J(Q-1/A_i)=A_i(P-A_i)$. All $L_i>0$, and their Gram null relation gives $\sum_i L_i u_i=0$. Define $p_0=0,p_1=-L_0u_0,p_2=-L_0u_0-L_1u_1$. The cyclic oriented differences are $p_i-p_{i+1}=L_i u_i$; rank two and positive lengths imply a nondegenerate triangle.
+
+Use the saturated flows $f_i=\kappa A_i u_i$ as a geometric certificate. Their divergence forces have norms $A_0+A_2,A_0+A_1,A_1+A_2$ respectively, because the $C_i$ are externally tangent centers. Hence they are admissible in the weighted median support formula. Summation by parts gives
+\[
+ \FW_r(p)\geq\sum_i g_i\cdot p_i
+ =\sum_i f_i\cdot(p_i-p_{i+1})
+ =\kappa\sum_i A_i L_i .
+\]
+The universal upper bound in Theorem~\ref{thm:factor} gives equality. This is an explicit geometric witness for every positive profile, up to scaling and isometry; no extremal fixed-format tensor attaining a supremum is asserted.
+\end{proof}
+
+\section{Partition relaxations and scope of the gap}
+A different interpretation of the three-terminal partition question leads to classical Steiner routing. For a Steiner tree, a separating partition into $k$ terminal-containing parts requires at least $k-1$ crossing edges. The corresponding fractional edge partition relaxation is not a necessary tensor-conversion inequality: asymptotically a single common three-party binary index is obtainable from half a binary wire on each edge of a triangle, by the established triangle subrank construction, and this violates the Steiner three-part right-hand side two.
+
+For clarity, the routing-only relaxation does have a strict geometric gap invariant under adding relay sites. Take equilateral terminals of side one, radius $R=1/\sqrt3$. On each pair midpoint ray place a relay of radius $Rx$ with $x=(1-3/\sqrt{13})/2$. Give the six terminal-relay spokes capacity $1/2$ and the three edges between relays capacity $1/4$. Every separating two-cut crosses at least two pair-specific two-edge paths, total capacity at least one. Every three-part terminal partition crosses at least three spokes, plus two relay edges if relay labels are not all identical; if they are identical it crosses at least four spokes. Thus all Steiner partition demands hold (extra terminal-free parts can be merged, only decreasing crossing cost). The objective is
+\[
+ 3R\sqrt{1-x+x^2}+\frac34 x=\frac{3+3\sqrt{13}}8<\sqrt3 .
+\]
+Every actual geometric tree spanning the terminals, even with arbitrary additional relay sites, costs at least $\sqrt3$ by the three balanced unit forces. Thus refinement cannot remove this routing relaxation gap. Classical Steiner partition and odd-hole gaps are well studied \cite{steiner,hypergraphic}; this example is only a distinction of models, not our main tensor claim.
+
+For an actual tripartite tensor, a three-way partition of the supply by terminal-containing groups gives an asymptotic rank constraint: the product of crossing wire dimensions bounds the grouped tensor rank. But this does not strengthen terminal cuts in the asymptotic setting. The recent rectangular asymptotic rank theorem \cite[Theorem 1.2]{sharpRank} bounds its log asymptotic rank by the diameter $U$ of the smallest enclosing disk of a triangle of the three local log ranks. Always $U\leq(\sum_i r_i)/2$: for an obtuse, right or degenerate triangle this follows from the triangle inequality; for an acute triangle the sides are $U\sin\theta_i$ and $\sum\sin\theta_i\geq2$ by concavity on $[0,\pi/2]$. Sum the three singleton cuts, each crossing edge counted twice, to obtain the required three-part bound. This uses the asymptotic rank theorem over the fixed field, not finite single-copy rank.
+
+Theorem~\ref{thm:factor} supplies a genuine tensor-valid refinement-stable gap for these partition constraints. For equal positive log bounds $r_i=1$, the equilateral planar placement has exact format price supremum $\sqrt3$ by \eqref{eq:format}; the triangle supplies with capacities $1/2$ have objective $3/2$ and satisfy every partition constraint. Tensors of some fixed scale have price per scale arbitrarily close to $\sqrt3$, and any exact wire construction of their powers, even using additional Euclidean relays at arbitrary positions, has at least their spectral price by monotonicity. This is a corollary of the published format theorem, not a new proof of its extremal tensor family.
+
+\section{Verification boundary and remaining questions}
+The finite algebraic and convex pieces were checked using Lean with Mathlib. The proof archive contains strict compilation and native kernel replay receipts for:
+\begin{itemize}
+\item \texttt{PartitionScalar}: disk dilation arithmetic; exact degree-two elimination in a pseudometric; halfplane, arc overlap and squared relay contraction inequalities; three-way cut counting.
+\item \texttt{PartitionHelly}: four planar convex sets have a common point given their four omit-one feasibility hypotheses, by Mathlib's finite Helly theorem.
+\item \texttt{PartitionVectorFlow}: actual finite divergence and summation by parts; flow certificate via Cauchy--Schwarz; radical-axis quadratic.
+\item \texttt{WeightedDiskGram}: exact Gram determinant, smaller root identity, positive two-by-two minors, and absence of a smaller positive root.
+\item \texttt{TwoPortMetric}: actual metric path inequality, weighted packing bound, cut assignment distance and total price (Proposition~\ref{prop:twoport}).
+\item \texttt{CommonCenterMetric}: finite attachment-potential redistribution and weighted mixture inequalities (Proposition~\ref{prop:center}).
+\item \texttt{ExtremalNullvector}: scaled and unscaled Gram null identity, positive side lengths, actual vector closure and cyclic potentials (Proposition~\ref{prop:extreme}).
+\item \texttt{DirectDiskVariance}: scalar and planar variance identities, disk implication, and active-set residual algebra (Theorem~\ref{thm:region}).
+\item \texttt{ParetoVariance}: exact planar barycentric variance rigidity for Pareto minimality (Corollary~\ref{cor:pareto}).
+\item \texttt{FermatShapeAlgebra}: planar rotation score identity and side-square/area formula algebra (Section~\ref{sec:shape}).
+\end{itemize}
+The CAT(0) first-variation and tangent-completion hypotheses, full geometric proof of disk minimax optimality including active-set existence, Euclidean Kirszbraun, convex separation, exact real quantifier elimination, format-capacity formula, maxflow/mincut and multiflow theorems, and asymptotic spectral comparison are written mathematical arguments or cited classical/upstream theorems, not claimed as end-to-end Lean formalizations.
+
+The central unresolved topology question is whether every compatible spectral configuration on an arbitrary relay graph admits planar domination of the supply-weighted objective preserving its weighted terminal median. The individual Helly choices in Lemma~\ref{lem:projection} need not be mutually nonexpansive. General reverse Kirszbraun extension from CAT(0) spaces to Hilbert space is false, so cannot fill this gap. Smooth Hadamard spaces do admit the needed domination by logarithm to the median's Euclidean tangent followed by projection onto the terminal-force span, and the independent-relay class with the two-port and common-center reductions already suffices for the stated theorem. Neither arbitrary singular adjacent-relay cores nor simultaneous dyadic/divisibility/Frobenius error bounds for general tensors are settled here.
+
+\paragraph{Author contribution and assistance.}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This is an unrefereed preprint draft.
+
+\begin{thebibliography}{99}
+\bibitem{atg} OpenAI, \emph{Arithmetic tensor geometry}, December 11, 2026, \url{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}.
+\bibitem{sharpRank} J. Alman, A. Conner, M. Michałek and V. Vassilevska Williams, \emph{The sharp universal exponent for asymptotic tensor rank}, hexagon:2612.05793v1, 2026, \url{https://hexagonmath.org/2612.05793v1}.
+\bibitem{liu} Y. Liu, \emph{A uniform exponent bound for asymptotic tensor rank}, hexagon:2611.00972v1, November 24, 2026, \url{https://hexagonmath.org/2611.00972v1}.
+\bibitem{zhou} H. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, arXiv:2611.38525v3, 2026.
+\bibitem{tomar} T. S. Tomar, \emph{Euclidean prices for tensors and graphs}, hexagon:2612.00226v8, 2026, \url{https://hexagonmath.org/2612.00226v8}.
+\bibitem{megiddo} N. Megiddo, \emph{The weighted Euclidean 1-center problem}, Mathematics of Operations Research 8 (1983), 498--504, \url{https://doi.org/10.1287/MOOR.8.4.498}.
+\bibitem{matching} A. Biniaz, A. Maheshwari and M. Smid, \emph{Euclidean Maximum Matchings in the Plane---Local to Global}, Algorithmica (2024), \url{https://doi.org/10.1007/s00453-024-01279-4}; arXiv:2405.20424, p.~8.
+\bibitem{karzanov} A. V. Karzanov, \emph{Sums of cuts and bipartite metrics}, European Journal of Combinatorics 11 (1990), 473--484, \url{https://alexander-karzanov.net/Publications/90_KSUMS_N.pdf}.
+\bibitem{steiner} J. Könemann, D. Pritchard and K. Tan, \emph{A partition-based relaxation for Steiner trees}, arXiv:0712.3568, Mathematical Programming 127 (2011), 345--370.
+\bibitem{hypergraphic} D. Chakrabarty, J. Könemann and D. Pritchard, \emph{Hypergraphic LP relaxations for Steiner trees}, SIAM Journal on Optimization 23 (2013), \url{https://doi.org/10.1137/110845793}.
+\bibitem{BH} M. R. Bridson and A. Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Springer, 1999, Part II, Sections 1 and 3.
+\bibitem{abi} F. Abi-Khuzam, \emph{Geometry of the weighted Fermat--Torricelli problem}, Journal of Geometry 106 (2015), 443--453, \url{https://doi.org/10.1007/s00022-014-0256-9}.
+\bibitem{uteshev} A. Y. Uteshev, \emph{Analytical solution for the generalized Fermat--Torricelli problem}, American Mathematical Monthly 121 (2014), 318--331.
+\end{thebibliography}
+\end{document}
