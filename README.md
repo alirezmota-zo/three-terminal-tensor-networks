@@ -1,6 +1,6 @@
 # Exact capacity regions and sharp cut inflation for three-terminal tensor networks
 
-**Revision of 26 December 2026.** [Yilin Liu, proof of Theorem 3.1, equation (6)](https://hexagonmath.org/pdf/2611.00972v1#page=2) gives the pointwise input to direct-triangle sufficiency. Lemma 3.2 gives weighted Fermat reciprocity. The converse uses the format theorem and convex separation. The paper gives a disk test and a Pareto description, with the arbitrary-graph statement restricted to a worst-case inflation factor.
+**Revision of 26 December 2026.** [Yilin Liu, proof of Theorem 3.1, equation (6)](https://hexagonmath.org/pdf/2611.00972v1#page=3) gives the pointwise input to direct-triangle sufficiency. Lemma 3.2 gives weighted Fermat reciprocity. The converse uses the format theorem and convex separation. The paper gives a disk test and a Pareto description, with the arbitrary-graph statement restricted to a worst-case inflation factor.
 
 **Ali Reza Motavalli** · independent researcher · [ORCID](https://orcid.org/0009-0002-7640-125X)
 
