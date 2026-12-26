@@ -11,8 +11,8 @@
 \newcommand{\K}{\mathbb K}
 \newcommand{\FW}{\mathcal F}
 \title{Exact capacity regions and sharp cut inflation for three-terminal tensor networks}
-\author{Ali Reza Motavalli}
-\date{}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
@@ -21,7 +21,7 @@ We study exact asymptotic production of arbitrary tensors of a prescribed tripar
 \[
  \frac{\sqrt W+1}{\sqrt{(\sqrt W-1)(\sqrt W+3)}}.
 \]
-It equals $1$ on the zero-rate boundary and is at most $2/\sqrt3$, with equality precisely at the positive uniform profile. The upper bound applies to all relay topologies; the matching lower bound has an explicit planar extremizer on the direct triangle. This is an operational consequence of the upstream all-field spectral comparison, not a new asymptotic tensor-rank theorem. We distinguish classical Steiner partition inequalities from tensor-rank partition inequalities, and specify the remaining adjacent-relay and arithmetic-approximation questions.
+It equals $1$ on the zero-rate boundary and is at most $2/\sqrt3$, with equality precisely at the positive uniform profile. The upper bound applies to all relay topologies; the matching lower bound has an explicit planar extremizer on the direct triangle. This is an operational consequence of the upstream all-field spectral comparison. We distinguish classical Steiner partition inequalities from tensor-rank partition inequalities, and specify the remaining adjacent-relay and arithmetic-approximation questions.
 \par\medskip
 
 \section{Model and results}
@@ -68,7 +68,7 @@ The lower bound is witnessed by the direct triangle of capacities $a,b,c$ and an
 The result is an exact worst factor, not an exact per-graph cut test. For example, unequal rates $a,b,c=(1,2,3)$ give $W=11$, hence a factor smaller than $2/\sqrt3$. As one rate tends to zero with the others fixed positive, the factor tends to one. The proof uses the known weighted Euclidean one-center problem, an elementary three-disk calculation, and all-field spectral comparison; it neither invokes nor reproves the asymptotic rank theorem.
 
 \paragraph{Relation to existing work.}
-The metric geometry of normalized spectral points, their CAT(0) extensions, Euclidean realization, and format capacity are established in \cite{atg,zhou,sharpRank}. Tomar \cite[Sections 2.2 and 4]{tomar} makes explicit the weighted median tangent-sector and terminal-coincidence arguments used below. The additional ingredient here is a finite Helly extension to an arbitrary independent set of relays and its use in a fixed-topology operational criterion. The multiflow and vector-flow separation arguments are standard convex duality. Weighted multiplicative one-center problems are classical \cite{megiddo}; the uniform $2/\sqrt3$ disk expansion appears explicitly in \cite[p.~8]{matching}. Liu \cite[Theorem 3.1, proof, Eq.~(6)]{liu} already gives the sufficient direct-triangle capacities as distances to a reference force triangle, and his Corollary 3.3 treats the equal-format case. We add matching necessity, the full feasible region and its Pareto surface, and the finite disk decision criterion. Liu’s Lemma 3.2 gives weighted Fermat reciprocity, used below for the optimal Euclidean capacity cost. Our closed expression and operational sharp factor concern the specific three-terminal tensor format and externally tangent disks. The weighted Fermat value used in our shape decision is classical \cite{abi,uteshev}. We do not assert priority for classical weighted-center geometry. Related Steiner relaxations \cite{steiner,hypergraphic} have different variables or right-hand sides. Our arguments do not identify the planar test with general spectral tests for every graph containing an irreducible adjacent-relay core.
+The metric geometry of normalized spectral points, their CAT(0) extensions, Euclidean realization, and format capacity are established in \cite{atg,zhou,sharpRank}. Tomar \cite[Sections 2.2 and 4]{tomar} makes explicit the weighted median tangent-sector and terminal-coincidence arguments used below. The additional ingredient here is a finite Helly extension to an arbitrary independent set of relays and its use in a fixed-topology operational criterion. The multiflow and vector-flow separation arguments are standard convex duality. Weighted multiplicative one-center problems are classical \cite{megiddo}; the uniform $2/\sqrt3$ disk expansion appears explicitly in \cite[p.~8]{matching}. Liu \cite[Theorem 3.1, proof, Eq.~(6)]{liu} gives a pointwise inequality for spectral functionals. Combined with spectral comparison, it yields the sufficient direct-triangle capacities as distances to a reference force triangle. Corollary 3.3 there treats the equal-format case. We derive matching necessity from the format theorem and convex duality and give an explicit disk test and Pareto description. Liu’s Lemma 3.2 gives weighted Fermat reciprocity, used below for the optimal Euclidean capacity cost. Our closed expression and operational sharp factor concern the specific three-terminal tensor format and externally tangent disks. The weighted Fermat value used in our shape decision is classical \cite{abi,uteshev}. Related Steiner relaxations \cite{steiner,hypergraphic} have different variables or right-hand sides. Our arguments do not identify the planar test with general spectral tests for every graph containing an irreducible adjacent-relay core.
 
 \section{Spectral formulation}
 \label{sec:spectral}
@@ -329,7 +329,7 @@ This formula has an elementary geometric expression: let $R_\circ$ and $r_\circ$
 \[
  W=1+4R_\circ/r_\circ.
 \]
-The endpoint $W=9$ is Euler's classical circumradius--inradius equality. It is not a new geometric inequality. Equivalently, a radical-axis computation gives a quadratic for $\kappa^2$: with $C_0=0$ put $z=p+sq$, where $2C_i\cdot p=|C_i|^2$ and $2C_i\cdot q=A_0^2-A_i^2$ for $i=1,2$. Then $|q|^2s^2+(2p\cdot q-A_0^2)s+|p|^2=0$. This is the ordinary weighted-center algebra.
+The endpoint $W=9$ is Euler's classical circumradius--inradius equality. Equivalently, a radical-axis computation gives a quadratic for $\kappa^2$: with $C_0=0$ put $z=p+sq$, where $2C_i\cdot p=|C_i|^2$ and $2C_i\cdot q=A_0^2-A_i^2$ for $i=1,2$. Then $|q|^2s^2+(2p\cdot q-A_0^2)s+|p|^2=0$. This is the ordinary weighted-center algebra.
 
 \begin{proof}[Proof of Theorem~\ref{thm:factor}]
 Orient the triangle $0\to1\to2\to0$. For balanced forces $g_i$, a vector flow is parametrized by
@@ -381,7 +381,7 @@ Every actual geometric tree spanning the terminals, even with arbitrary addition
 
 For an actual tripartite tensor, a three-way partition of the supply by terminal-containing groups gives an asymptotic rank constraint: the product of crossing wire dimensions bounds the grouped tensor rank. But this does not strengthen terminal cuts in the asymptotic setting. The recent rectangular asymptotic rank theorem \cite[Theorem 1.2]{sharpRank} bounds its log asymptotic rank by the diameter $U$ of the smallest enclosing disk of a triangle of the three local log ranks. Always $U\leq(\sum_i r_i)/2$: for an obtuse, right or degenerate triangle this follows from the triangle inequality; for an acute triangle the sides are $U\sin\theta_i$ and $\sum\sin\theta_i\geq2$ by concavity on $[0,\pi/2]$. Sum the three singleton cuts, each crossing edge counted twice, to obtain the required three-part bound. This uses the asymptotic rank theorem over the fixed field, not finite single-copy rank.
 
-Theorem~\ref{thm:factor} supplies a genuine tensor-valid refinement-stable gap for these partition constraints. For equal positive log bounds $r_i=1$, the equilateral planar placement has exact format price supremum $\sqrt3$ by \eqref{eq:format}; the triangle supplies with capacities $1/2$ have objective $3/2$ and satisfy every partition constraint. Tensors of some fixed scale have price per scale arbitrarily close to $\sqrt3$, and any exact wire construction of their powers, even using additional Euclidean relays at arbitrary positions, has at least their spectral price by monotonicity. This is a corollary of the published format theorem, not a new proof of its extremal tensor family.
+Theorem~\ref{thm:factor} supplies a genuine tensor-valid refinement-stable gap for these partition constraints. For equal positive log bounds $r_i=1$, the equilateral planar placement has exact format price supremum $\sqrt3$ by \eqref{eq:format}; the triangle supplies with capacities $1/2$ have objective $3/2$ and satisfy every partition constraint. Tensors of some fixed scale have price per scale arbitrarily close to $\sqrt3$, and any exact wire construction of their powers, even using additional Euclidean relays at arbitrary positions, has at least their spectral price by monotonicity. This is a corollary of the published format theorem.
 
 \section{Verification boundary and remaining questions}
 The finite algebraic and convex pieces were checked using Lean with Mathlib. The proof archive contains strict compilation and native kernel replay receipts for:
@@ -402,9 +402,11 @@ The CAT(0) first-variation and tangent-completion hypotheses, full geometric pro
 The central unresolved topology question is whether every compatible spectral configuration on an arbitrary relay graph admits planar domination of the supply-weighted objective preserving its weighted terminal median. The individual Helly choices in Lemma~\ref{lem:projection} need not be mutually nonexpansive. General reverse Kirszbraun extension from CAT(0) spaces to Hilbert space is false, so cannot fill this gap. Smooth Hadamard spaces do admit the needed domination by logarithm to the median's Euclidean tangent followed by projection onto the terminal-force span, and the independent-relay class with the two-port and common-center reductions already suffices for the stated theorem. Neither arbitrary singular adjacent-relay cores nor simultaneous dyadic/divisibility/Frobenius error bounds for general tensors are settled here.
 
 \paragraph{Author contribution and assistance.}
-The author contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This is an unrefereed preprint draft.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
 
-\begin{thebibliography}{99}
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with mathematical critique and refinement. This is an unrefereed preprint draft.
+
+\small\begin{thebibliography}{99}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \bibitem{atg} OpenAI, \emph{Arithmetic tensor geometry}, December 11, 2026, \url{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}.
 \bibitem{sharpRank} J. Alman, A. Conner, M. Michałek and V. Vassilevska Williams, \emph{The sharp universal exponent for asymptotic tensor rank}, hexagon:2612.05793v1, 2026, \url{https://hexagonmath.org/2612.05793v1}.
 \bibitem{liu} Y. Liu, \emph{A uniform exponent bound for asymptotic tensor rank}, hexagon:2611.00972v1, November 24, 2026, \url{https://hexagonmath.org/2611.00972v1}.
